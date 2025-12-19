@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  #box {
+    width: 120px;
+    height: 120px;
+    background: #4a9cff;
+    position: absolute;
+    border: 1px;
+  }
+  #bor {
+    border: 1px solid black;
+  }
+</style>
+</head>
+<body>
+
+<div id="box" draggable="true">Médecin
+    <div id="bor"></div>
+    <div>rdv</div>
+    <div>patient</div>
+</div>
+<div id="box2"></div>
+
+<script>
+  const box = document.getElementById("box");
+
+  let offsetX = 0;
+  let offsetY = 0;
+
+  // EMPÊCHE LE GHOST IMAGE (la ligne magique)
+  box.ondragstart = (e) => {
+    offsetX = e.clientX - box.offsetLeft;
+    offsetY = e.clientY - box.offsetTop;
+
+    // supprime totalement l'image fantôme
+    e.dataTransfer.setDragImage(new Image(), 0, 0);
+  };
+
+  // Déplacement en direct
+  box.ondrag = (e) => {
+    if (e.clientX === 0 && e.clientY === 0) return; // sécurité Firefox
+    box.style.left = (e.clientX - offsetX) + "px";
+    box.style.top = (e.clientY - offsetY) + "px";
+  };
+
+  // Rien à faire sur dragend → plus de ghost
+  box.ondragend = (e) => {};
+</script>
+
+</body>
+</html>
