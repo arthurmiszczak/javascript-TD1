@@ -1,4 +1,4 @@
-alert("coucou")
+alert("cocu")
 
 var MavariableString = "toto";
 var MavariableNumerique = 100;
